@@ -64,7 +64,6 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   const addToCart = async (productId: string, quantity = 1) => {
     if (!user) throw new Error('Usuario no autenticado');
     
-    const token = localStorage.getItem('token');
     await apiRequest('POST', '/api/cart', { productId, quantity });
     await refreshCart();
   };
@@ -72,7 +71,6 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   const updateQuantity = async (itemId: string, quantity: number) => {
     if (!user) throw new Error('Usuario no autenticado');
     
-    const token = localStorage.getItem('token');
     await apiRequest('PATCH', `/api/cart/${itemId}`, { quantity });
     await refreshCart();
   };
@@ -80,7 +78,6 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   const removeFromCart = async (itemId: string) => {
     if (!user) throw new Error('Usuario no autenticado');
     
-    const token = localStorage.getItem('token');
     await apiRequest('DELETE', `/api/cart/${itemId}`);
     await refreshCart();
   };
@@ -88,7 +85,6 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   const clearCart = async () => {
     if (!user) throw new Error('Usuario no autenticado');
     
-    const token = localStorage.getItem('token');
     await apiRequest('DELETE', '/api/cart');
     await refreshCart();
   };
