@@ -117,7 +117,7 @@ npm run dev
 ## 📱 Características de la Interfaz
 
 ### Diseño
-- **Colores oficiales**: Violeta (#6C63FF) y Blanco (#FFFFFF)
+- **Colores oficiales**: Violeta (#F500FDFF) y Blanco (#FFFFFF)
 - **Responsive design** - Optimizado para móvil y escritorio
 - **Estilo juvenil y moderno** con animaciones suaves
 

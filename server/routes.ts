@@ -10,6 +10,9 @@ interface AuthenticatedRequest extends Express.Request {
 
 export async function registerRoutes(app: Express): Promise<Server> {
   // Middleware para autenticación
+  app.get("/api/health", (_req, res) => {
+    res.json({ status: "ok", timestamp: Date.now() });
+  });
   const authenticateUser = async (req: AuthenticatedRequest, res: Express.Response, next: Express.NextFunction) => {
     const token = req.headers.authorization?.replace('Bearer ', '');
     if (!token) {
